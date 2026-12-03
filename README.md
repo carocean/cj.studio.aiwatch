@@ -5,6 +5,7 @@
 - [图文阅读版](BP.md)：13 个保留页面，点击图片可查看大图。
 - [原文转录版](TRANSCRIPT.md)：可搜索、引用的逐页文字。
 - [转换核验记录](conversion-report.json)：源文件校验值、页码和公开处理范围。
+- [研发验收样例：离开空调感应范围时提醒](docs/air-conditioner-departure.md)（本地回放，不是已上线功能）。
 
 ## 公开处理说明
 
@@ -23,6 +24,7 @@
 - [原第 5 页 · AIWatch Prototype](BP.md#page-05)
 - [原第 6 页 · Future World — Strange dishes / Encountered Love](BP.md#page-06)
 - [原第 7 页 · Future World — My straw weaving factory / In the AI creature Cafe](BP.md#page-07)
+  - [验收样例：咖啡店只看文字，再决定是否发言](docs/cafe-quiet-reading.md)（离线回放）
 - [原第 8 页 · Future World — Air conditioned room / My car](BP.md#page-08)
 - [原第 9 页 · Product Positioning](BP.md#page-09)
 - [原第 10 页 · AIWatch Ecology](BP.md#page-10)
