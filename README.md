@@ -7,6 +7,13 @@
 - [转换核验记录](conversion-report.json)：源文件校验值、页码和公开处理范围。
 - [研发验收样例：离开空调感应范围时提醒](docs/air-conditioner-departure.md)（本地回放，不是已上线功能）。
 
+## Offline scenario replays · v0.1.0
+
+For engineers evaluating AIWatch's generated interactions, these dependency-free Python fixtures exercise the café reading and appliance departure scenarios without connecting to a real device or service. The replay version is separate from the business plan edition.
+
+- [Quickstart, confirmation contract, and validation](docs/air-conditioner-replay-en.md)
+- [Replay changelog](CHANGELOG.md)
+
 ## 公开处理说明
 
 - 原第 12 页创始人介绍整页排除，图片与转录均不包含该页。

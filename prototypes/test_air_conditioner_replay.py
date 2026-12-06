@@ -5,7 +5,7 @@ from air_conditioner_replay import Observation, Replay, Rule
 class DepartureTests(unittest.TestCase):
     def setUp(self):
         self.replay = Replay(Rule("ac1", "remember"))
-        self.replay.confirm()
+        self.replay.confirm(-1)
 
     def report(self, at, relation="outside", *, received=None, appliance="ac1"):
         return self.replay.observe(Observation(
@@ -63,9 +63,38 @@ class DepartureTests(unittest.TestCase):
         self.report(1)
         self.replay.cancel()
         self.assertIsNone(self.report(5))
-        self.replay.confirm()
+        self.replay.confirm(5)
         self.assertIsNone(self.report(6))
         self.assertIsNone(self.report(10))
+
+    def test_delayed_inside_from_before_reconfirmation_cannot_arm(self):
+        self.replay.cancel()
+        self.replay.confirm(5)
+        self.assertIsNone(self.report(3, "inside", received=5))
+        self.assertIsNone(self.report(6))
+        self.assertIsNone(self.report(10))
+        self.assertIsNone(self.report(11, "inside"))
+        self.assertIsNone(self.report(12))
+        self.assertEqual(self.report(16)["action"], "request_spoken_reminder")
+        self.assertIsNone(self.report(17))
+
+    def test_same_tick_is_not_proof_of_post_confirmation_acquisition(self):
+        self.replay = Replay(Rule("ac1", "remember"))
+        self.replay.confirm(5)
+        self.assertIsNone(self.report(5, "inside", received=6))
+        self.assertIsNone(self.report(6))
+        self.assertIsNone(self.report(10))
+
+    def test_older_confirmation_cannot_reopen_cancelled_window(self):
+        self.replay = Replay(Rule("ac1", "remember"))
+        self.replay.confirm(5)
+        self.replay.cancel()
+        for at in (4, 5):
+            with self.assertRaisesRegex(ValueError, "must advance"):
+                self.replay.confirm(at)
+        self.assertIsNone(self.report(6, "inside"))
+        self.assertIsNone(self.report(7))
+        self.assertIsNone(self.report(11))
 
     def test_proposal_without_confirmation_is_inert(self):
         self.replay = Replay(Rule("ac1", "remember"))
