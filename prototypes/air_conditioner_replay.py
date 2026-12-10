@@ -3,7 +3,7 @@ from dataclasses import asdict, dataclass
 import json
 
 # Replay seconds only. Not a sensing or platform recommendation.
-REPLAY_VERSION = "0.1.0"
+REPLAY_VERSION = "0.2.0"
 MAX_AGE = 3
 MAX_GAP = 5
 MIN_OUTSIDE = 4
