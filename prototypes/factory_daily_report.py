@@ -72,19 +72,24 @@ def summarize(events: Iterable[Event], *, factory: str,
     return Report(counts["visit"], counts["article_attention"], counts["preorder"])
 
 
-def demo() -> dict:
+def demo_events() -> tuple[Event, ...]:
     factory = "demo-factory"
-    day = date(2026, 11, 1)
     first = datetime(2026, 11, 1, 8, 30, tzinfo=timezone.utc)
     later = datetime(2026, 11, 1, 9, 30, tzinfo=timezone.utc)
     visits = Event(factory, "visit-a", "visit", first)
-    as_of = datetime(2026, 11, 2, 6, tzinfo=timezone.utc)
-    counts = summarize([
+    return (
         visits, visits, Event(factory, "visit-b", "visit", later),
         Event(factory, "attention-a", "article_attention", later, "edition-a"),
         Event(factory, "attention-b", "article_attention", later, "edition-b"),
         Event(factory, "preorder-a", "preorder", later),
-    ], factory=factory, day=day, article_edition="edition-a", as_of=as_of)
+    )
+
+
+def demo() -> dict:
+    day = date(2026, 11, 1)
+    as_of = datetime(2026, 11, 2, 6, tzinfo=timezone.utc)
+    counts = summarize(demo_events(), factory="demo-factory", day=day,
+                       article_edition="edition-a", as_of=as_of)
     return {
         "schema": "synthetic-factory-daily-report.v1",
         "day": day.isoformat(), "time_zone": FACTORY_ZONE, "as_of_utc": as_of.isoformat(),

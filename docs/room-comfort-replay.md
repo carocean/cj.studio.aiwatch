@@ -1,4 +1,4 @@
-# Room comfort: cue, read and cooling preview (v0.2.0)
+# Room comfort: cue, read and cooling preview (v0.3.0)
 
 In the first scene on [BP page 8](../BP.md#page-08), the watch vibrates while
 the owner is writing. Only after the owner asks it to speak does it say that
@@ -11,6 +11,7 @@ This dependency-free Python 3 replay distinguishes those three steps:
 python3 prototypes/room_comfort_replay.py
 python3 prototypes/room_comfort_replay.py --speak
 python3 prototypes/room_comfort_replay.py --speak --preview-cooling
+python3 prototypes/room_comfort_replay.py --dismiss --speak --preview-cooling
 python3 -m unittest discover -s prototypes -p 'test_room_comfort_replay.py' -v
 ```
 
@@ -24,6 +25,16 @@ python3 -m unittest discover -s prototypes -p 'test_room_comfort_replay.py' -v
   show an inert 22°C preference preview; the preview does not expose the
   current reading or consume the read. The field
   `appliance_action_executed` is always false.
+
+### Dismissing the notice (v0.3.0)
+
+The matching owner and room can explicitly dismiss the pending cue without
+disclosing the temperature. A late read has no observation to speak, and a
+duplicate dismissal is inert. In the last command above the fixture applies
+dismissal first regardless of flag order: it emits the cue, the dismissal,
+and the separately requested inert cooling preview, but no temperature
+readout. Dismissal is a replay lifecycle decision, not a claim about how the
+BP describes watch buttons or notification retention.
 
 The physical state transition in the BP is **not** implemented. The replay
 does not specify an aggressive cool-down strategy, choose the lowest device
