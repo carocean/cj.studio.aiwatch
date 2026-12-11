@@ -1,6 +1,6 @@
 import unittest
 
-from cafe_text_replay import CafeReplay, Message
+from cafe_text_replay import CafeReplay, Membership, Message
 
 
 class CafeTests(unittest.TestCase):
@@ -54,6 +54,38 @@ class CafeTests(unittest.TestCase):
             self.member, Message("cafe-b", "m2", "错店", "guest"),
         ))
         self.assertEqual(len(self.replay.view()["lines"]), 1)
+
+    def test_foreign_same_venue_epoch_cannot_open_or_change_surface(self):
+        other = CafeReplay()
+        foreign = other.enter_fixture("cafe-a")
+        self.assertEqual(foreign, self.member)
+        self.assertIsNot(foreign, self.member)
+
+        self.assertFalse(self.replay.read(foreign))
+        self.assertEqual(self.replay.view()["surface"], "avatar")
+        self.assertTrue(self.replay.read(self.member))
+        self.assertFalse(self.replay.compose(foreign))
+        self.assertFalse(self.replay.view()["composer"])
+        self.assertTrue(self.replay.compose(self.member))
+        self.assertFalse(self.replay.read(foreign))
+        self.assertTrue(self.replay.view()["composer"])
+
+    def test_equal_looking_token_neither_injects_nor_sends(self):
+        copy = Membership(self.member.venue, self.member.epoch)
+        self.assertEqual(copy, self.member)
+        self.assertTrue(self.replay.read(self.member))
+        self.assertFalse(self.replay.receive_fixture(copy, self.greeting))
+        self.assertEqual(self.replay.view()["lines"], [])
+        self.assertTrue(self.replay.receive_fixture(self.member, self.greeting))
+        self.assertTrue(self.replay.compose(self.member))
+        self.assertFalse(self.replay.send_explicitly(copy, "m2", "wrong scope"))
+        self.assertEqual(self.replay.view()["local_send_events"], 0)
+        self.assertTrue(self.replay.send_explicitly(self.member, "m2", "fixture"))
+        self.assertEqual(self.replay.view()["local_send_events"], 1)
+        self.assertEqual(
+            [line["text"] for line in self.replay.view()["lines"]],
+            ["你好", "fixture"],
+        )
 
     def test_left_venue_cannot_reopen_or_apply_late_event(self):
         self.replay.read(self.member)

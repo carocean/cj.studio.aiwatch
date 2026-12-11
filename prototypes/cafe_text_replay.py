@@ -43,23 +43,24 @@ class CafeReplay:
         self.mode = "avatar"
 
     def read(self, membership):
-        if not self._allows(membership):
+        if not self.holds_fixture_membership(membership):
             return False
         self.mode = "read"
         return True
 
     def compose(self, membership):
-        if not self._allows(membership) or self.mode != "read":
+        if not self.holds_fixture_membership(membership) or self.mode != "read":
             return False
         self.mode = "write"
         return True
 
-    def _allows(self, membership):
-        return self._membership is not None and membership == self._membership
+    def holds_fixture_membership(self, membership):
+        """Exact current fixture token, not equal-looking venue/epoch fields."""
+        return membership is not None and membership is self._membership
 
     def receive_fixture(self, membership, message):
         if (
-            not self._allows(membership)
+            not self.holds_fixture_membership(membership)
             or message.venue != membership.venue
             or message.event_id in self._messages
         ):
@@ -68,7 +69,7 @@ class CafeReplay:
         return True
 
     def send_explicitly(self, membership, event_id, text):
-        if not self._allows(membership) or self.mode != "write" or not text.strip():
+        if not self.holds_fixture_membership(membership) or self.mode != "write" or not text.strip():
             return False
         message = Message(membership.venue, event_id, text, "self")
         if not self.receive_fixture(membership, message):

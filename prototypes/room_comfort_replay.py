@@ -36,6 +36,13 @@ class RoomComfortReplay:
         return {"event": "room_temperature_read",
                 "temperature_c": reading.temperature_c}
 
+    def dismiss_notice(self, *, owner: str, room: str) -> Optional[dict]:
+        """Explicitly retire the pending cue without exposing its reading."""
+        if (owner, room) != self._scope or self._reading is None:
+            return None
+        self._reading = None
+        return {"event": "room_notice_dismissed"}
+
     def preview_cooling(self, *, owner: str, room: str) -> Optional[dict]:
         """A separate explicit request returns an inert description."""
         if (owner, room) != self._scope:
@@ -47,6 +54,8 @@ class RoomComfortReplay:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dismiss", action="store_true",
+                        help="dismiss the pending notice before any read")
     parser.add_argument("--speak", action="store_true",
                         help="replay the explicit request to hear the room reading")
     parser.add_argument("--preview-cooling", action="store_true",
@@ -56,8 +65,12 @@ def main() -> None:
     scope = {"owner": "demo-owner", "room": "demo-room"}
     replay = RoomComfortReplay(**scope, preferred_c=22)
     events = [replay.offer_notice(RoomReading("demo-room", temperature_c=31))]
+    if args.dismiss:
+        events.append(replay.dismiss_notice(**scope))
     if args.speak:
-        events.append(replay.speak(**scope))
+        reading = replay.speak(**scope)
+        if reading is not None:
+            events.append(reading)
     if args.preview_cooling:
         events.append(replay.preview_cooling(**scope))
     for event in events:
