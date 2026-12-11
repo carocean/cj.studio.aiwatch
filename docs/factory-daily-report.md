@@ -1,4 +1,4 @@
-# Straw-weaving factory report replay (v0.2.0)
+# Straw-weaving factory report replay (v0.3.0)
 
 [BP page 7](../BP.md#page-07) describes the owner asking for daily visits
 and later hearing three separate numbers after leaving: factory visits,
@@ -63,6 +63,16 @@ No durable retries, real user authentication, watch vibration, speech,
 location, article approval or publication are implemented. Reporting consent
 does not grant publication permission.
 
+The in-process `offer(factory=..., day=..., article_edition=..., events=...)`
+operation now takes trusted synthetic events rather than a precomputed
+`Report`. The replay derives the private readout for its selected factory,
+current local day and exact edition, with the single accepted offer-time
+instant as an exclusive cutoff. A later explicit read only consumes the
+frozen result; it does not add newly eligible events. This prevents attaching
+an unscoped tally to a different day or factory. Invalid fixture records do
+not commit the cue; a corrected input can retry the still-eligible day. It
+does not authenticate the fixture or grant the caller reporting authority.
+
 
 ### Crossing factory midnight
 
@@ -85,3 +95,21 @@ by UTC instants. The midnight expiry and non-regression rule are replay
 policies; BP page 7 specifies daily reports, not expiry or rollback behavior.
 This is not a durable entitlement, a trusted time service, or an actual
 vibration, notification or speech implementation.
+
+### Replaced or withdrawn article (v0.3.0)
+
+A trusted replay input can call `observe_article(factory=..., day=...,
+edition=...)` to select that day's exact article edition, or pass `None`
+for withdrawal. An accepted offer also establishes the edition when no
+selection has been observed. If the selection changes before the owner asks
+to read, the old frozen report is retired. Restoring the former edition
+does not revive it or reset the existing one-cue-per-day limit. Repeating an
+identical observation does not retire the report, and a different factory
+or stale day cannot replace it. This is a local fixture rule, not an article
+publication action, a durable restart mechanism, or live visitor tracking.
+
+```sh
+python3 prototypes/factory_cue_replay.py --article-replaced --speak
+```
+
+The replay prints the original content-free cue and no retired counts.
