@@ -7,15 +7,28 @@
 - [转换核验记录](conversion-report.json)：源文件校验值、页码和公开处理范围。
 - [研发验收样例：离开空调感应范围时提醒](docs/air-conditioner-departure.md)（本地回放，不是已上线功能）。
 
-## Offline scenario replays · v0.2.0
+## Offline scenario replays · v0.3.0
 
 For engineers evaluating AIWatch's generated interactions, these dependency-free Python fixtures replay selected café, factory, dish-preview and appliance interactions. They do not connect to real devices, send notifications, or place orders. The replay version is separate from the business plan edition.
 
 - [Quickstart, confirmation contract, and validation](docs/air-conditioner-replay-en.md)
 - [BP8 handoff from unavailable shutoff to explicit reminder](docs/air-conditioner-replay-en.md#offline-handoff)
-- [Factory daily activity report replay (v0.2.0)](docs/factory-daily-report.md)
-- [Room-comfort cue and cooling preview (v0.2.0)](docs/room-comfort-replay.md)
-- [BP6 dish preview on watch and phone (v0.2.0)](docs/dish-preview-replay.md)
+- [Factory daily activity report replay (v0.3.0)](docs/factory-daily-report.md)
+- [Room-comfort cue and cooling preview (v0.3.0)](docs/room-comfort-replay.md)
+- [BP6 dish preview on watch and phone (v0.3.0)](docs/dish-preview-replay.md)
+- [BP3 explicit PAD/PC assistive window and local display preview (v0.3.0)](docs/assistive-window-replay.md)
+- [BP4 local service lesson preview (v0.3.0)](docs/service-training-preview.md)
+- [BP6 synthetic restaurant receipt (v0.3.0)](docs/restaurant-receipt-replay.md)
+- [BP6 held restaurant rating (v0.3.0)](docs/restaurant-rating-replay.md)
+- [BP8 parking guidance on approach (v0.3.0)](docs/parking-approach-replay.md)
+- [BP8 selected vehicle status (v0.3.0)](docs/vehicle-status-replay.md)
+- [BP7 café quiet reading and membership scope (v0.3.0)](docs/cafe-quiet-reading-en.md)
+- [BP7 café mutual remember preview (v0.3.0)](docs/cafe-remember-replay.md)
+- [BP6 mutual encounter review (v0.3.0)](docs/encounter-review-replay.md)
+- [BP9 fixed and moving geographic participation (v0.3.0)](docs/geographic-participation-replay.md)
+- [BP10 scoped ecosystem discovery (v0.3.0)](docs/ecology-discovery-replay.md)
+- [BP10-to-BP4 catalog lesson inspection (v0.3.0)](docs/catalog-lesson-replay.md)
+- [BP5 synthetic sight/hearing pairing and availability (v0.3.0)](docs/perception-pair-replay.md)
 - [Replay changelog](CHANGELOG.md)
 
 ## 公开处理说明
